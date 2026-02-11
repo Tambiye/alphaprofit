@@ -1,0 +1,299 @@
+:root {
+    --orange: #f97316;
+    --bg: #000;
+    --white: 255, 255, 255;
+}
+
+/* PAGE */
+.page {
+    min-height: 100vh;
+    background: var(--bg);
+    color: #fff;
+}
+
+/* CONTAINER (reasonable width + centered) */
+.container {
+    width: min(1120px, 100%);
+    /* ✅ reasonable max width */
+    margin: 0 auto;
+    /* ✅ center */
+    padding: clamp(18px, 3vw, 36px);
+}
+
+/* HEADER */
+.header {
+    margin-bottom: 24px;
+}
+
+.title {
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -.02em;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, .58);
+    max-width: 60ch;
+}
+
+/* GRID (2 cards, responsive) */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(14px, 2vw, 24px);
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CARD (NO ROUNDED EDGES) */
+.card {
+    position: relative;
+    border-radius: 0;
+    /* ✅ no rounded edges */
+    padding: clamp(18px, 2vw, 26px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+
+    /* premium dark fintech look */
+    background:
+        radial-gradient(900px 500px at 10% 0%,
+            rgba(255, 255, 255, .10), transparent 55%),
+        radial-gradient(700px 450px at 90% 110%,
+            rgba(249, 115, 22, .12), transparent 60%),
+        linear-gradient(180deg, #0b0b0b, #050505);
+
+    border: 1px solid rgba(var(--white), .14);
+
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, .85),
+        0 1px 0 rgba(255, 255, 255, .06) inset,
+        0 -1px 0 rgba(0, 0, 0, .7) inset;
+
+    transition:
+        transform 320ms cubic-bezier(.2, .8, .2, 1),
+        border-color 320ms cubic-bezier(.2, .8, .2, 1),
+        box-shadow 320ms cubic-bezier(.2, .8, .2, 1),
+        filter 320ms cubic-bezier(.2, .8, .2, 1);
+}
+
+/* sharp edge lighting (replaces softness of radius) */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .12), transparent 30%),
+        linear-gradient(90deg,
+            rgba(255, 255, 255, .06),
+            transparent 18%,
+            transparent 82%,
+            rgba(255, 255, 255, .06));
+    opacity: .9;
+}
+
+/* subtle noise for “expensive” texture */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    pointer-events: none;
+    opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+}
+
+/* hover glow (square) */
+.cardGlow {
+    position: absolute;
+    inset: -60px;
+    opacity: 0;
+    pointer-events: none;
+    filter: blur(44px);
+    border-radius: 0;
+
+    background:
+        radial-gradient(circle at 80% 80%,
+            rgba(249, 115, 22, .55),
+            transparent 62%);
+
+    transition: opacity 320ms ease;
+}
+
+/* shine sweep (square) */
+.shine {
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    opacity: 0;
+    border-radius: 0;
+
+    background: linear-gradient(120deg,
+            transparent 0%,
+            rgba(255, 255, 255, .14) 18%,
+            rgba(255, 255, 255, .05) 32%,
+            transparent 55%);
+    transform: translateX(-40%);
+    transition:
+        transform 650ms cubic-bezier(.2, .8, .2, 1),
+        opacity 280ms ease;
+}
+
+/* INTERACTION */
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(249, 115, 22, .55);
+    box-shadow:
+        0 40px 120px rgba(0, 0, 0, .92),
+        0 0 50px rgba(249, 115, 22, .22);
+    filter: saturate(1.05);
+}
+
+.card:hover .cardGlow {
+    opacity: 1;
+}
+
+.card:hover .shine {
+    opacity: 1;
+    transform: translateX(55%);
+}
+
+/* CARD HEADER */
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.plan {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .72);
+}
+
+/* ROI pill (sharp) */
+.roi {
+    font-weight: 750;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .9);
+
+    background:
+        radial-gradient(70px 40px at 30% 20%,
+            rgba(255, 255, 255, .12), transparent 60%),
+        rgba(249, 115, 22, .12);
+
+    border: 1px solid rgba(249, 115, 22, .55);
+    padding: 8px 10px;
+    border-radius: 0;
+    /* ✅ sharp */
+}
+
+/* BIG CENTER NUMBER */
+.bigRate {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(44px, 5vw, 68px);
+    font-weight: 800;
+    text-align: center;
+    margin: 10px 0 6px;
+    letter-spacing: -.04em;
+
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, .95),
+            rgba(255, 255, 255, .70));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow: 0 18px 40px rgba(249, 115, 22, .12);
+}
+
+/* DETAILS */
+.details {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, .10);
+}
+
+.details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, .82);
+}
+
+.details span {
+    color: rgba(255, 255, 255, .55);
+}
+
+/* CTA (SHARP BUTTON, FINTECH STYLE) */
+.join {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 0;
+    /* ✅ sharp */
+    border: 1px solid rgba(249, 115, 22, .55);
+
+    background:
+        radial-gradient(120px 80px at 30% 20%,
+            rgba(255, 255, 255, .16), transparent 60%),
+        linear-gradient(180deg, rgba(249, 115, 22, .95), rgba(249, 115, 22, .80));
+
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    box-shadow:
+        0 16px 36px rgba(249, 115, 22, .18);
+    transition: transform 220ms ease, filter 220ms ease, box-shadow 220ms ease;
+}
+
+.join:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow:
+        0 22px 55px rgba(249, 115, 22, .24);
+}
+
+.join:active {
+    transform: translateY(0px);
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 34px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    color: rgba(255, 255, 255, .48);
+    font-size: 13px;
+}
+
+/* OPTIONAL: tighter padding on very small screens */
+@media (max-width: 420px) {
+    .container {
+        padding: 16px;
+    }
+}

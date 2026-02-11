@@ -1,0 +1,467 @@
+:root {
+    --bg: #000;
+    --line: rgba(255, 255, 255, 0.16);
+    --lineSoft: rgba(255, 255, 255, 0.10);
+    --text: rgba(255, 255, 255, 0.92);
+    --muted: rgba(255, 255, 255, 0.55);
+
+    --blue: #3b82f6;
+    --blue2: #3b82f6;
+
+    --green: #22c55e;
+    --red: #ef4444;
+    --orange: #f97316;
+}
+
+.page {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.wrap {
+    max-width: 1400px;
+    padding: 28px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.title {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.statusPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.divider {
+    height: 1px;
+    background: var(--line);
+    opacity: 0.55;
+    margin: 18px 0 22px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+}
+
+.stack {
+    display: grid;
+    gap: 18px;
+}
+
+.block {
+    border: 1px solid var(--lineSoft);
+    border-radius: 16px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
+}
+
+.blockHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.blockTitle {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.hintPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.goodPill,
+.badPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.goodPill {
+    border: 1px solid rgba(34, 197, 94, 0.30);
+    background: rgba(34, 197, 94, 0.10);
+    color: rgba(34, 197, 94, 0.95);
+}
+
+.badPill {
+    border: 1px solid rgba(239, 68, 68, 0.30);
+    background: rgba(239, 68, 68, 0.10);
+    color: rgba(239, 68, 68, 0.95);
+}
+
+/* form */
+.form {
+    display: grid;
+    gap: 18px;
+}
+
+.field {}
+
+.label {
+    display: block;
+    margin-bottom: 10px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+}
+
+.inputRow {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.iconBox {
+    width: 56px;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: #fff;
+}
+
+.input {
+    width: 100%;
+    border: none;
+    outline: none;
+    padding: 16px 16px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.90);
+    font-size: 15px;
+}
+
+.input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.eyeBtn {
+    width: 54px;
+    border: none;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+}
+
+.eyeBtn:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+/* strength */
+.strengthRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.meter {
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    width: 180px;
+    overflow: hidden;
+    position: relative;
+}
+
+.meter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red), var(--orange), var(--green));
+    transition: width 220ms ease;
+}
+
+.meter0::after {
+    width: 0%;
+}
+
+.meter1::after {
+    width: 25%;
+}
+
+.meter2::after {
+    width: 50%;
+}
+
+.meter3::after {
+    width: 75%;
+}
+
+.meter4::after {
+    width: 100%;
+}
+
+.strengthText {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.60);
+}
+
+.rules {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+
+.ok {
+    color: rgba(34, 197, 94, 0.9);
+}
+
+.no {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+.warn {
+    margin-top: 10px;
+    color: rgba(249, 115, 22, 0.90);
+    font-size: 13px;
+}
+
+.success {
+    margin-top: 10px;
+    color: rgba(34, 197, 94, 0.90);
+    font-size: 13px;
+}
+
+/* buttons */
+.primaryBtn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    background: var(--blue);
+    color: #fff;
+}
+
+.primaryBtn:hover {
+    background: var(--blue2);
+}
+
+.primaryBtn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.secondaryBtn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.90);
+    cursor: pointer;
+    font-weight: 800;
+}
+
+.secondaryBtn:hover {
+    border-color: rgba(249, 115, 22, 0.35);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.10);
+}
+
+/* 2FA */
+.twoFaRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.twoFaTitle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.twoFaSub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.45;
+}
+
+.toggleOn,
+.toggleOff {
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 900;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.90);
+}
+
+.toggleOn {
+    border-color: rgba(34, 197, 94, 0.35);
+    background: rgba(34, 197, 94, 0.12);
+}
+
+.toggleOff {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.10);
+}
+
+.tip {
+    margin-top: 12px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.50);
+}
+
+/* sessions */
+.sessions {
+    display: grid;
+    gap: 12px;
+}
+
+.session {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sessionIcon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.sessionInfo {
+    flex: 1;
+}
+
+.sessionTop {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+.sessionDevice {
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.current {
+    font-size: 11px;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(34, 197, 94, 0.30);
+    background: rgba(34, 197, 94, 0.10);
+    color: rgba(34, 197, 94, 0.95);
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+}
+
+.sessionSub {
+    margin-top: 6px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.logoutBtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.88);
+    cursor: pointer;
+}
+
+.logoutBtn:hover {
+    border-color: rgba(249, 115, 22, 0.35);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.10);
+}
+
+.logoutBtnGhost {
+    width: 44px;
+    height: 44px;
+}
+
+.footer {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 980px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wrap {
+        padding: 18px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,73 @@
+:root {
+    --bg: #000;
+    --line: rgba(255, 255, 255, 0.16);
+    --text: rgba(255, 255, 255, 0.75);
+    --muted: rgba(255, 255, 255, 0.45);
+    --orange: #f97316;
+}
+
+.page {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.wrap {
+    min-height: 100vh;
+    padding: 22px 26px;
+    display: flex;
+    flex-direction: column;
+}
+
+.center {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 24px 0;
+}
+
+.illustration {
+    position: relative;
+    width: 360px;
+    height: 260px;
+
+    /* subtle focus glow (kept very soft like your screenshot) */
+    filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.85));
+}
+
+.message {
+    margin-top: 18px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.02em;
+}
+
+.footerLine {
+    height: 1px;
+    width: 100%;
+    background: var(--line);
+    opacity: 0.55;
+}
+
+.footer {
+    padding: 18px 0 0;
+    color: rgba(255, 255, 255, 0.40);
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .wrap {
+        padding: 18px 18px;
+    }
+
+    .illustration {
+        width: 260px;
+        height: 200px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+}

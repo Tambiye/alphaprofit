@@ -1,66 +1,44 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Sidebar from "@/components/dashboard/Sidebar";
+import Topbar from "@/components/dashboard/Topbar";
+import StatCard from "@/components/dashboard/StatCard";
+import TokenList from "@/components/dashboard/TokenList";
+import ChartShell from "@/components/dashboard/ChartShell";
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="dashboard">
+      <div className="dashboard-layout">
+        <Sidebar />
+
+        <main className="dashboard-main">
+          <Topbar />
+
+          <div className="dashboard-content">
+            <h1 className="dashboard-title">
+              Welcome, <span className="dashboard-user">Test User</span>
+            </h1>
+
+            <div className="stats-grid">
+              <StatCard label="Account Balance" value="$988,750.00" iconName="wallet" />
+              <StatCard label="Total Profit" value="$900,000.00" iconName="profit" />
+              <StatCard label="Total Bonus" value="$350,000.00" iconName="bonus" />
+              <StatCard label="Withdrawal Topup" value="$0.00" iconName="topup" />
+              <StatCard label="Total Deposits" value="$0.00" iconName="deposit" />
+              <StatCard label="Total Withdrawals" value="$0.00" iconName="withdraw" />
+            </div>
+
+<div className="personal-chart">
+  <div className="personal-chart__header">
+    Personal Chart
+  </div>
+
+  <ChartShell />
+</div>
+<TokenList />
+            
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

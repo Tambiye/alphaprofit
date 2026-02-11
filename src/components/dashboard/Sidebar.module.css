@@ -1,0 +1,353 @@
+/* Sidebar.module.css */
+
+.sidebar {
+    
+    --bg: #07090d;
+    --panel: rgba(255, 255, 255, 0.06);
+    --panel-2: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.1);
+    --muted: rgba(255, 255, 255, 0.58);
+    --text: rgba(255, 255, 255, 0.88);
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --accent-bdr: rgba(59, 130, 246, 0.32);
+
+    width: 290px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--bg);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    transition: width 220ms ease;
+}
+
+.collapsed {
+    width: 92px;
+}
+
+
+.top {
+    padding: 18px 14px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brandRow {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.logoWrap {
+    position: relative;
+    width: 180px;
+    padding: auto;
+    height: 54px;
+    border-radius: 0;
+    overflow: hidden;
+    
+}
+
+/* .logoMark {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.brandText {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    transition: opacity 160ms ease, transform 160ms ease;
+} */
+
+.brandName {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.09em;
+    color: rgba(255, 255, 255, 0.94);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.brandSub {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.collapseBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.86);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.collapseBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(59, 130, 246, 0.22);
+    transform: translateY(-1px);
+}
+
+/* ====== SECTION LABEL ====== */
+.sectionLabel {
+    margin-top: 14px;
+    padding: 0 6px;
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.sectionText {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ====== NAV ====== */
+.nav {
+    padding: 10px 8px;
+    overflow: auto;
+    flex: 1;
+}
+
+/* scrollbars */
+.nav::-webkit-scrollbar {
+    width: 8px;
+}
+
+.nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+}
+
+.nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* ====== ITEM ====== */
+.item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 12px;
+    margin: 6px 4px;
+    border-radius: 14px;
+
+    color: var(--text);
+    text-decoration: none;
+
+    background: transparent;
+    transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 0;
+    display: grid;
+    place-items: center;
+
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.92);
+
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.label {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.badge {
+    font-size: 11px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(59, 130, 246, 0.22);
+    color: rgba(147, 197, 253, 1);
+    transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+}
+
+.item:hover .icon {
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.28);
+}
+
+/* ACTIVE */
+.active {
+    background: rgba(255, 255, 255, 0.085);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+}
+
+.active::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 12px;
+    bottom: 12px;
+    width: 4px;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.16);
+}
+
+.active .icon {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: rgba(59, 130, 246, 0.34);
+}
+
+/* subtle shine */
+.shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(900px 240px at 10% 10%, rgba(255, 255, 255, 0.09), transparent 55%);
+    transition: opacity 0.12s ease;
+}
+
+.item:hover .shine {
+    opacity: 1;
+}
+
+/* ====== TOOLTIP (for collapsed mode) ====== */
+.tooltip {
+    position: absolute;
+    left: 92px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 10px 12px;
+    border-radius: 12px;
+
+    background: rgba(10, 12, 18, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 120ms ease, transform 120ms ease, visibility 120ms ease;
+
+    z-index: 50;
+}
+
+.tooltip::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: rgba(10, 12, 18, 0.94);
+    border-left: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.hasTooltip:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(6px);
+}
+
+/* ====== DIVIDER ====== */
+.divider {
+    height: 1px;
+    margin: 6px 14px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ====== BOTTOM ====== */
+.bottom {
+    padding: 10px 8px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logout {
+    width: calc(100% - 8px);
+    cursor: pointer;
+    text-align: left;
+    border-radius: 0;
+    border: 2px solid rgba(255, 120, 0, 0.4);
+
+    background:
+        radial-gradient(900px 140px at 10% 10%, rgba(255, 120, 0, 0.20), transparent 55%),
+        linear-gradient(180deg, rgba(255, 120, 0, 0.12), rgba(255, 120, 0, 0.06));
+
+    transition: all 140ms ease;
+}
+
+.logout .icon {
+    background: linear-gradient(180deg, rgba(255, 120, 0, 0.16), rgba(255, 120, 0, 0.08));
+    border: 1px solid rgba(255, 120, 0, 0.20);
+    border-radius: 8px;
+    transition: all 140ms ease;
+}
+
+.logout:hover {
+    /* Glow-up effect */
+    border-color: rgba(255, 160, 0, 0.8);
+    background:
+        radial-gradient(900px 140px at 10% 10%, rgba(255, 120, 0, 0.30), transparent 55%),
+        linear-gradient(180deg, rgba(255, 120, 0, 0.18), rgba(255, 120, 0, 0.10));
+
+    box-shadow: 0 0 20px rgba(255, 120, 0, 0.25);
+}
+
+.logout:hover .icon {
+    border-color: rgba(255, 160, 0, 0.6);
+    background: rgba(255, 120, 0, 0.2);
+}
+/* ====== COLLAPSED ====== */
+.collapsed .brandText,
+.collapsed .sectionLabel,
+.collapsed .label,
+.collapsed .badge {
+    opacity: 0;
+    transform: translateX(-6px);
+    pointer-events: none;
+    width: 0;
+}
+
+.collapsed .brandRow {
+    grid-template-columns: 44px auto;
+}
+
+.collapsed .item {
+    grid-template-columns: 44px;
+    justify-content: center;
+    padding: 10px;
+}
