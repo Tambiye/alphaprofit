@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
-    // Kraken OHLC: pair=XBTUSD (Bitcoin/USD), interval=5 minutes
     const url = "https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=5";
 
     const res = await fetch(url, { cache: "no-store" });
@@ -19,9 +18,11 @@ export async function GET() {
       status: 200,
       headers: { "content-type": "application/json" },
     });
-  } catch (e: any) {
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : "fetch failed";
+
     return NextResponse.json(
-      { error: "Server error", message: e?.message ?? "fetch failed" },
+      { error: "Server error", message },
       { status: 500 }
     );
   }

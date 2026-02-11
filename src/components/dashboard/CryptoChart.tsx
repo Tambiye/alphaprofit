@@ -10,6 +10,17 @@ import {
 } from "lightweight-charts";
 import styles from "./CryptoChart.module.css";
 
+type KrakenOhlcRow = [
+  number | string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  string,
+  number | string
+];
+
 export default function CryptoChart() {
   const chartRef = useRef<HTMLDivElement>(null);
 
@@ -51,8 +62,6 @@ export default function CryptoChart() {
 
       const json = JSON.parse(text);
 
-      // Kraken response format:
-      // { result: { XBTUSD: [[time, open, high, low, close, vwap, volume, count], ...], last: ... }, error: [] }
       const result = json?.result;
       const pairKey = result ? Object.keys(result).find((k) => k !== "last") : null;
       const ohlc = pairKey ? result[pairKey] : null;
@@ -61,8 +70,8 @@ export default function CryptoChart() {
         throw new Error("Invalid Kraken OHLC response");
       }
 
-      const candles: CandlestickData[] = ohlc.map((r: any[]) => ({
-        time: Number(r[0]) as UTCTimestamp, // already seconds
+      const candles: CandlestickData[] = ohlc.map((r: KrakenOhlcRow) => ({
+        time: Number(r[0]) as UTCTimestamp,
         open: Number(r[1]),
         high: Number(r[2]),
         low: Number(r[3]),
@@ -75,7 +84,6 @@ export default function CryptoChart() {
 
     load().catch((e) => console.error("Chart load error:", e));
 
-    // Optional: refresh candles every 30s (safe)
     timer = window.setInterval(() => {
       if (!alive) return;
       load().catch(() => {});

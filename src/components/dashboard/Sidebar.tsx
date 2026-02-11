@@ -13,8 +13,6 @@ import {
   Briefcase,
   Bitcoin,
   BriefcaseBusiness,
-  CandlestickChart,
-  Copy,
   Users,
   LifeBuoy,
   User,
