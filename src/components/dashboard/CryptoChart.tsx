@@ -1,107 +1,55 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import {
-  createChart,
-  ColorType,
-  CandlestickSeries,
-  type CandlestickData,
-  type UTCTimestamp,
-} from "lightweight-charts";
+import { useEffect, useRef, memo } from "react";
 import styles from "./CryptoChart.module.css";
 
-type KrakenOhlcRow = [
-  number | string,
-  string,
-  string,
-  string,
-  string,
-  string,
-  string,
-  number | string
-];
+type Props = {
+  symbol?: string;   // e.g. "BINANCE:BTCUSDT"
+  interval?: string; // "1", "5", "15", "60", "240", "D"
+};
 
-export default function CryptoChart() {
-  const chartRef = useRef<HTMLDivElement>(null);
+function CryptoChart({ symbol = "BINANCE:BTCUSDT", interval = "60" }: Props) {
+  const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = chartRef.current;
-    if (!el) return;
+    if (!container.current) return;
 
-    const chart = createChart(el, {
-      width: el.clientWidth,
-      height: 360,
-      layout: {
-        background: { type: ColorType.Solid, color: "#0b0d12" },
-        textColor: "#d1d5db",
-      },
-      grid: {
-        vertLines: { color: "rgba(255,255,255,0.05)" },
-        horzLines: { color: "rgba(255,255,255,0.05)" },
-      },
-      timeScale: { timeVisible: true, secondsVisible: false },
-      rightPriceScale: { borderColor: "rgba(255,255,255,0.08)" },
+    // Prevent duplicates on re-render / fast refresh
+    container.current.innerHTML = "";
+
+    const script = document.createElement("script");
+    script.src =
+      "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+    script.type = "text/javascript";
+    script.async = true;
+
+    script.innerHTML = JSON.stringify({
+      autosize: true,
+      symbol,
+      interval,
+      timezone: "Etc/UTC",
+      theme: "dark",
+      style: "1",
+      locale: "en",
+      hide_side_toolbar: true,
+      allow_symbol_change: true,
+      withdateranges: false,
+      details: false,
+      calendar: false,
+      backgroundColor: "#0b0d12",
+      gridColor: "rgba(255,255,255,0.06)",
+      hide_top_toolbar: false,
+      save_image: false,
     });
 
-    const candleSeries = chart.addSeries(CandlestickSeries, {
-      upColor: "#10b981",
-      downColor: "#ef4444",
-      wickUpColor: "#10b981",
-      wickDownColor: "#ef4444",
-      borderVisible: false,
-    });
+    container.current.appendChild(script);
+  }, [symbol, interval]);
 
-    let alive = true;
-    let timer: number | null = null;
-
-    const load = async () => {
-      const res = await fetch("/api/crypto/kraken", { cache: "no-store" });
-      const text = await res.text();
-
-      if (!res.ok) throw new Error(text || "API error");
-
-      const json = JSON.parse(text);
-
-      const result = json?.result;
-      const pairKey = result ? Object.keys(result).find((k) => k !== "last") : null;
-      const ohlc = pairKey ? result[pairKey] : null;
-
-      if (!ohlc || !Array.isArray(ohlc)) {
-        throw new Error("Invalid Kraken OHLC response");
-      }
-
-      const candles: CandlestickData[] = ohlc.map((r: KrakenOhlcRow) => ({
-        time: Number(r[0]) as UTCTimestamp,
-        open: Number(r[1]),
-        high: Number(r[2]),
-        low: Number(r[3]),
-        close: Number(r[4]),
-      }));
-
-      candleSeries.setData(candles);
-      chart.timeScale().fitContent();
-    };
-
-    load().catch((e) => console.error("Chart load error:", e));
-
-    timer = window.setInterval(() => {
-      if (!alive) return;
-      load().catch(() => {});
-    }, 30_000);
-
-    const onResize = () => {
-      if (!chartRef.current) return;
-      chart.applyOptions({ width: chartRef.current.clientWidth });
-    };
-    window.addEventListener("resize", onResize);
-
-    return () => {
-      alive = false;
-      if (timer) window.clearInterval(timer);
-      window.removeEventListener("resize", onResize);
-      chart.remove();
-    };
-  }, []);
-
-  return <div ref={chartRef} className={styles.chart} />;
+  return (
+    <div className={styles.chartWrap}>
+      <div ref={container} className={styles.tvContainer} />
+    </div>
+  );
 }
+
+export default memo(CryptoChart);
