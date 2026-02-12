@@ -66,9 +66,7 @@ export default function PlansPage() {
             </table>
           </div>
 
-          <footer className={styles.footer}>
-            All Rights Reserved © Alphaprofit 2023
-          </footer>
+          
         </section>
       </div>
     </div>

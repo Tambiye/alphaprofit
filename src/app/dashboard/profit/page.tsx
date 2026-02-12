@@ -52,9 +52,7 @@ export default function ProfitPage() {
             </table>
           </div>
 
-          <div className={styles.footer}>
-            All Rights Reserved © Alphaprofit 2023
-          </div>
+         
         </div>
       </div>
     </div>

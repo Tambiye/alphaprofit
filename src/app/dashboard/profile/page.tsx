@@ -444,7 +444,7 @@ export default function ProfilePage() {
 
         <div className={styles.divider} />
 
-        <footer className={styles.footer}>All Rights Reserved © Alphaprofit 2023</footer>
+        
       </div>
     </div>
   );

@@ -99,7 +99,7 @@ export default function InvestPage() {
           ))}
         </section>
 
-        <Footer />
+      
 
       </div>
     </div>

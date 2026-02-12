@@ -357,7 +357,7 @@ export default function SecurityPage() {
         </div>
 
         <div className={styles.divider} />
-        <footer className={styles.footer}>All Rights Reserved © Alphaprofit 2023</footer>
+        
       </div>
     </div>
   );

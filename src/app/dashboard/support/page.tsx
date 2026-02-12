@@ -35,10 +35,7 @@ export default function SupportPage() {
         {/* Divider */}
         <div className={styles.divider} />
 
-        {/* Footer */}
-        <footer className={styles.footer}>
-          All Rights Reserved © Alphaprofit 2023
-        </footer>
+        
       </div>
     </div>
   );
