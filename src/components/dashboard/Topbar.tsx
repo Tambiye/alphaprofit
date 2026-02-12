@@ -19,7 +19,7 @@ export default function Topbar({
   onProfile,
 }: TopbarProps) {
   return (
-    <header className={styles.topbar}>
+    <header className={`${styles.topbar} topbar`}>
       <div className={styles.sparkLine} />
 
       <div className={`xui-container xui-py-1 ${styles.inner}`}>

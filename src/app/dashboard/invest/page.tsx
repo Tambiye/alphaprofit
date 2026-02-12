@@ -1,4 +1,5 @@
 "use client";
+import Footer from "@/components/dashboard/Footer";
 
 import styles from "./Invest.module.css";
 
@@ -98,9 +99,8 @@ export default function InvestPage() {
           ))}
         </section>
 
-        <footer className={styles.footer}>
-          All Rights Reserved © Alphaprofit 2023
-        </footer>
+        <Footer />
+
       </div>
     </div>
   );

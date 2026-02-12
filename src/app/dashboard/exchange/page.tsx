@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./Exchange.module.css";
+import Footer from "@/components/dashboard/Footer";
 
 export default function CryptoExchangePage() {
   return (
@@ -24,10 +25,8 @@ export default function CryptoExchangePage() {
         </section>
 
         <div className={styles.footerLine} />
+<Footer />
 
-        <footer className={styles.footer}>
-          All Rights Reserved © Alphaprofit 2023
-        </footer>
       </div>
     </div>
   );

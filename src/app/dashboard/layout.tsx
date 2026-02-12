@@ -1,19 +1,19 @@
 import Sidebar from "@/components/dashboard/Sidebar";
 import Topbar from "@/components/dashboard/Topbar";
+import Footer from "@/components/dashboard/Footer";
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "black", color: "white" }}>
-      <Sidebar />
+    <div className="dashboard">
+      <div className="dashboard-layout">
+        <Sidebar />
 
-      <main style={{ flex: 1 }}>
-        <Topbar />
-        {children}
-      </main>
+        <main className="dashboard-main">
+          <Topbar />
+          <div className="dashboard-content">{children}</div>
+          <Footer />
+        </main>
+      </div>
     </div>
   );
 }

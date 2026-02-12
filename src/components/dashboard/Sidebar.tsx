@@ -35,7 +35,7 @@ export default function Sidebar() {
 
   const mainItems: Item[] = useMemo(
     () => [
-      { label: "Dashboard", href: "/", icon: <LayoutDashboard size={18} /> },
+      { label: "Dashboard", href: "/dashboard", icon: <LayoutDashboard size={18} /> },
       { label: "Profit Records", href: "/dashboard/profit", icon: <BadgeDollarSign size={18} /> },
       { label: "Transactions History", href: "/dashboard/transactions", icon: <ReceiptText size={18} /> },
       { label: "Invested Plans", href: "/dashboard/plans", icon: <Briefcase size={18} /> },
@@ -69,7 +69,13 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""}`}>
+    
+   <aside
+  className={`${styles.sidebar} sidebar ${
+    collapsed ? styles.collapsed : ""
+  }`}
+>
+
       <div className={styles.top}>
         <div className={styles.brandRow}>
           <div className={styles.logoWrap}>

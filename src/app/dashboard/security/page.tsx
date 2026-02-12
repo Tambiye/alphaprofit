@@ -58,17 +58,24 @@ export default function SecurityPage() {
     return styles.meter4;
   }, [pw.next, score]);
 
-  const valid =
-    pw.old.length > 0 &&
-    pw.next.length >= 8 &&
-    pw.next === pw.confirm;
+  const valid = pw.old.length > 0 && pw.next.length >= 8 && pw.next === pw.confirm;
 
   const [twoFA, setTwoFA] = useState(false);
 
   const sessions = useMemo(
     () => [
-      { device: "Windows • Chrome", location: "Port Harcourt, NG", ip: "102.89.***.**", current: true },
-      { device: "Android • Mobile", location: "Lagos, NG", ip: "197.21.***.**", current: false },
+      {
+        device: "Windows • Chrome",
+        location: "Port Harcourt, NG",
+        ip: "102.89.***.**",
+        current: true,
+      },
+      {
+        device: "Android • Mobile",
+        location: "Lagos, NG",
+        ip: "197.21.***.**",
+        current: false,
+      },
     ],
     []
   );
@@ -144,8 +151,12 @@ export default function SecurityPage() {
                     type="button"
                     className={styles.eyeBtn}
                     onClick={() => setShow((s) => ({ ...s, old: !s.old }))}
-                    aria-label={show.old ? "Hide password" : "Show password"}
+                    aria-label={show.old ? "Hide old password" : "Show old password"}
+                    title={show.old ? "Hide old password" : "Show old password"}
                   >
+                    <span className={styles.srOnly}>
+                      {show.old ? "Hide old password" : "Show old password"}
+                    </span>
                     {show.old ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
@@ -178,8 +189,12 @@ export default function SecurityPage() {
                     type="button"
                     className={styles.eyeBtn}
                     onClick={() => setShow((s) => ({ ...s, next: !s.next }))}
-                    aria-label={show.next ? "Hide password" : "Show password"}
+                    aria-label={show.next ? "Hide new password" : "Show new password"}
+                    title={show.next ? "Hide new password" : "Show new password"}
                   >
+                    <span className={styles.srOnly}>
+                      {show.next ? "Hide new password" : "Show new password"}
+                    </span>
                     {show.next ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
@@ -227,8 +242,12 @@ export default function SecurityPage() {
                     type="button"
                     className={styles.eyeBtn}
                     onClick={() => setShow((s) => ({ ...s, confirm: !s.confirm }))}
-                    aria-label={show.confirm ? "Hide password" : "Show password"}
+                    aria-label={show.confirm ? "Hide confirm password" : "Show confirm password"}
+                    title={show.confirm ? "Hide confirm password" : "Show confirm password"}
                   >
+                    <span className={styles.srOnly}>
+                      {show.confirm ? "Hide confirm password" : "Show confirm password"}
+                    </span>
                     {show.confirm ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
@@ -274,15 +293,16 @@ export default function SecurityPage() {
                   type="button"
                   className={twoFA ? styles.toggleOff : styles.toggleOn}
                   onClick={() => setTwoFA((v) => !v)}
-                  aria-pressed={twoFA}
+                  role="switch"
+                  aria-checked={twoFA}
+                  aria-label="Two-factor authentication"
+                  title="Two-factor authentication"
                 >
                   {twoFA ? "Disable" : "Enable"}
                 </button>
               </div>
 
-              <div className={styles.tip}>
-                Tip: Use Google Authenticator or Authy for best security.
-              </div>
+              <div className={styles.tip}>Tip: Use Google Authenticator or Authy for best security.</div>
             </div>
 
             {/* Sessions */}
@@ -313,7 +333,13 @@ export default function SecurityPage() {
                     </div>
 
                     {!s.current ? (
-                      <button type="button" className={styles.logoutBtn}>
+                      <button
+                        type="button"
+                        className={styles.logoutBtn}
+                        aria-label="Log out of this device"
+                        title="Log out of this device"
+                      >
+                        <span className={styles.srOnly}>Log out of this device</span>
                         <LogOut size={18} />
                       </button>
                     ) : (

@@ -47,13 +47,21 @@
     display: flex;
     flex-direction: column;
 
-    overflow-y: auto;
-    /* THIS is the scrolling container */
-    overflow-x: hidden;
+    /* IMPORTANT: do NOT scroll here */
+    overflow: visible;
 }
+
 /* Content */
 .dashboard-content {
+    flex: 1;
+    /* take remaining height */
+    min-width: 0;
+
     padding: 24px;
+
+    /* make THIS the scrolling container */
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 /* Title */
@@ -73,7 +81,6 @@
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 35px;
     padding: 20px;
-   
 }
 
 /* Optional but recommended so sticky is visible */
@@ -88,10 +95,7 @@
 
 .personal-chart {
     margin-top: 50px;
-   
     overflow: hidden;
-   
-   
 }
 
 .personal-chart__header {
@@ -104,5 +108,4 @@
     font-weight: 600;
     letter-spacing: 0.01em;
     color: rgba(255, 255, 255, 0.95);
-
 }
