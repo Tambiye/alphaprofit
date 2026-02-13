@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import styles from "./Topbar.module.css";
 import { BadgeCheck, CircleUser, Globe, PlusCircle, Wallet } from "lucide-react";
 
@@ -18,6 +19,8 @@ export default function Topbar({
   onWithdraw,
   onProfile,
 }: TopbarProps) {
+  const router = useRouter();
+
   return (
     <header className={`${styles.topbar} topbar`}>
       <div className={styles.sparkLine} />
@@ -40,16 +43,27 @@ export default function Topbar({
 
           {/* RIGHT */}
           <div className={styles.actions}>
-            <button type="button" className={`${styles.btn} ${styles.primary}`} onClick={onFund}>
+            {/* FUND */}
+            <button
+              type="button"
+              className={`${styles.btn} ${styles.primary}`}
+              onClick={onFund ?? (() => router.push("/dashboard/fund"))}
+            >
               <PlusCircle size={18} />
               <span className={styles.btnText}>Fund your account</span>
             </button>
 
-            <button type="button" className={`${styles.btn} ${styles.danger}`} onClick={onWithdraw}>
+            {/* WITHDRAW */}
+            <button
+              type="button"
+              className={`${styles.btn} ${styles.danger}`}
+              onClick={onWithdraw ?? (() => router.push("/dashboard/withdraw"))}
+            >
               <Wallet size={18} />
               <span className={styles.btnText}>Withdraw funds</span>
             </button>
 
+            {/* LANGUAGE */}
             <div className={`xui-d-flex xui-flex-ai-center xui-grid-gap-half ${styles.pill}`}>
               <Globe size={18} />
               <select
@@ -63,10 +77,11 @@ export default function Topbar({
               </select>
             </div>
 
+            {/* PROFILE */}
             <button
               type="button"
               className={`${styles.pill} ${styles.profileBtn}`}
-              onClick={onProfile}
+              onClick={onProfile ?? (() => router.push("/dashboard/profile"))}
               aria-label="Profile"
               title="Profile"
             >

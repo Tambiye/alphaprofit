@@ -4,21 +4,20 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import styles from "./Logout.module.css";
 import { LogOut, ArrowLeft } from "lucide-react";
+import { signOut } from "next-auth/react";
+import { useState } from "react";
 
 export default function LogoutPage() {
   const router = useRouter();
+  const [loading, setLoading] = useState(false);
 
   const onCancel = () => {
-    router.back(); // goes back to where user came from
+    router.back();
   };
 
-  const onContinue = () => {
-    // ✅ Replace this with your real logout logic
-    // Example ideas:
-    // localStorage.removeItem("token");
-    // router.push("/login");
-
-    router.push("/"); // change to /login when ready
+  const onContinue = async () => {
+    setLoading(true);
+    await signOut({ callbackUrl: "/login" });
   };
 
   return (
@@ -44,20 +43,28 @@ export default function LogoutPage() {
           </p>
 
           <div className={styles.actions}>
-            <button className={styles.primary} type="button" onClick={onContinue}>
+            <button
+              className={styles.primary}
+              type="button"
+              onClick={onContinue}
+              disabled={loading}
+            >
               <LogOut size={18} />
-              Continue
+              {loading ? "Signing out..." : "Continue"}
             </button>
 
-            <button className={styles.secondary} type="button" onClick={onCancel}>
+            <button
+              className={styles.secondary}
+              type="button"
+              onClick={onCancel}
+              disabled={loading}
+            >
               <ArrowLeft size={18} />
               Cancel
             </button>
           </div>
 
-          <div className={styles.tip}>
-            Tip: Always log out when using a public device.
-          </div>
+          <div className={styles.tip}>Tip: Always log out when using a public device.</div>
         </div>
       </div>
     </div>

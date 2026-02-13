@@ -1,12 +1,20 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+
 import StatCard from "@/components/dashboard/StatCard";
 import TokenList from "@/components/dashboard/TokenList";
 import ChartShell from "@/components/dashboard/ChartShell";
 
-export default function Page() {
+export default async function Page() {
+  const session = await getServerSession(authOptions);
+
   return (
     <>
       <h1 className="dashboard-title">
-        Welcome, <span className="dashboard-user">Test User</span>
+        Welcome,{" "}
+        <span className="dashboard-user">
+          {session?.user?.email ?? "User"}
+        </span>
       </h1>
 
       <div className="stats-grid">
